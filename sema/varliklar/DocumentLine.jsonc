@@ -1,0 +1,109 @@
+{
+  "name": "DocumentLine",
+  "type": "object",
+  "properties": {
+    "document": {
+      "type": "string",
+      "description": "TaxDocument id"
+    },
+    "company": {
+      "type": "string"
+    },
+    "doc_type": {
+      "type": "string"
+    },
+    "line_type": {
+      "type": "string",
+      "enum": [
+        "employee",
+        "line",
+        "total"
+      ],
+      "default": "line",
+      "description": "employee rows are used by MUHSGK and SGK lists"
+    },
+    "index": {
+      "type": "number"
+    },
+    "page": {
+      "type": "number"
+    },
+    "raw_text": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "number"
+    },
+    "values": {
+      "type": "array",
+      "description": "Column values of this row",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "document",
+    "doc_type"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "name": "MizanBalanceRule",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string",
+      "description": "Stable rule code, e.g. B100"
+    },
+    "account": {
+      "type": "string",
+      "description": "Three digit main account the rule checks, e.g. 100"
+    },
+    "label_tr": {
+      "type": "string",
+      "description": "Account name shown in the report, e.g. Kasa"
+    },
+    "expected_side": {
+      "type": "string",
+      "enum": [
+        "debit",
+        "credit"
+      ],
+      "default": "debit",
+      "description": "Side the account normally carries; the opposite side is a ters bakiye warning",
+      "enumColors": [
+        "blue",
+        "purple"
+      ]
+    },
+    "note_tr": {
+      "type": "string",
+      "description": "Why the opposite side is suspicious"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "account",
+    "expected_side"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

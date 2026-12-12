@@ -1,0 +1,116 @@
+{
+  "name": "Employee",
+  "type": "object",
+  "properties": {
+    "company": {
+      "type": "string",
+      "description": "Company id this employee belongs to"
+    },
+    "full_name": {
+      "type": "string",
+      "description": "Employee full name"
+    },
+    "tckn": {
+      "type": "string",
+      "description": "Turkish ID number (TCKN)"
+    },
+    "position": {
+      "type": "string",
+      "description": "Job title / position"
+    },
+    "hire_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Start of employment (ISO)"
+    },
+    "gross_salary": {
+      "type": "number",
+      "description": "Monthly gross salary (br\u00fct \u00fccret, TL)"
+    },
+    "income_tax_rate": {
+      "type": "number",
+      "default": 15,
+      "description": "Income tax withholding % applied to gross minus SGK employee share"
+    },
+    "stamp_tax_rate": {
+      "type": "number",
+      "default": 0.759,
+      "description": "Stamp tax % (damga vergisi)"
+    },
+    "incentive_5510": {
+      "type": "boolean",
+      "default": false,
+      "description": "Employer share reduced by the 5510 incentive"
+    },
+    "work_permit_expiry": {
+      "type": "string",
+      "format": "date",
+      "description": "Work permit expiry date (optional)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "passive"
+      ],
+      "default": "active"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "company",
+    "full_name",
+    "gross_salary"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

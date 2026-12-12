@@ -1,0 +1,116 @@
+{
+  "name": "CompanyDocument",
+  "type": "object",
+  "properties": {
+    "company": {
+      "type": "string",
+      "description": "Company id this official document belongs to"
+    },
+    "title": {
+      "type": "string",
+      "description": "Title shown in the archive (e.g. 2026 Trade Registry Gazette)"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "ticaret_sicil",
+        "faaliyet_belgesi",
+        "vergi_levhasi",
+        "imza_sirkuleri",
+        "ortaklik_sozlesmesi",
+        "kimlik_belgesi",
+        "yetki_belgesi",
+        "diger"
+      ],
+      "default": "ticaret_sicil",
+      "enumColors": [
+        "blue",
+        "green",
+        "yellow",
+        "purple",
+        "blue",
+        "gray",
+        "green",
+        "gray"
+      ]
+    },
+    "file_uri": {
+      "type": "string",
+      "description": "Private storage uri of the uploaded document"
+    },
+    "file_name": {
+      "type": "string"
+    },
+    "file_size": {
+      "type": "number",
+      "description": "File size in bytes"
+    },
+    "issue_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Issue / signature date (ISO)"
+    },
+    "expiry_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Validity end date, when the document expires (ISO)"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "company",
+    "title",
+    "file_uri"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

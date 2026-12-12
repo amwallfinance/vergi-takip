@@ -1,0 +1,263 @@
+{
+  "name": "Document",
+  "type": "object",
+  "properties": {
+    "company": {
+      "type": "string",
+      "description": "Company id this document belongs to (detected by AI, can be set manually)"
+    },
+    "doc_type": {
+      "type": "string",
+      "enum": [
+        "sales_invoice",
+        "purchase_invoice",
+        "retail_receipt",
+        "waybill",
+        "bank_statement",
+        "bank_receipt",
+        "check_note",
+        "payroll",
+        "rent_receipt",
+        "contract",
+        "kdv1_declaration",
+        "kdv2_declaration",
+        "muhtasar_declaration",
+        "sgk_declaration",
+        "damga_declaration",
+        "gecici_vergi_declaration",
+        "kurumlar_declaration",
+        "kv_artirim_declaration",
+        "kdv_artirim_declaration",
+        "stok_beyan_declaration",
+        "gekap_declaration",
+        "other"
+      ],
+      "default": "other",
+      "enumColors": [
+        "blue",
+        "purple",
+        "blue",
+        "gray",
+        "gray",
+        "gray",
+        "gray",
+        "pink",
+        "pink",
+        "gray",
+        "yellow",
+        "yellow",
+        "yellow",
+        "yellow",
+        "yellow",
+        "yellow",
+        "yellow",
+        "yellow",
+        "yellow",
+        "yellow",
+        "yellow",
+        "gray"
+      ]
+    },
+    "doc_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Document date (ISO)"
+    },
+    "period_month": {
+      "type": "number",
+      "description": "Accounting period month 1-12"
+    },
+    "period_year": {
+      "type": "number",
+      "description": "Accounting period year"
+    },
+    "doc_number": {
+      "type": "string"
+    },
+    "counterparty_name": {
+      "type": "string",
+      "description": "Supplier / customer / landlord name"
+    },
+    "counterparty_vkn": {
+      "type": "string",
+      "description": "Counterparty VKN / TCKN"
+    },
+    "net_amount": {
+      "type": "number",
+      "description": "Net amount before VAT (TL), or the tax base (matrah) for declarations"
+    },
+    "kdv_rate": {
+      "type": "number",
+      "description": "VAT rate %"
+    },
+    "kdv_amount": {
+      "type": "number",
+      "description": "VAT amount (TL)"
+    },
+    "stopaj_amount": {
+      "type": "number",
+      "description": "Withholding amount (TL)"
+    },
+    "total_amount": {
+      "type": "number",
+      "description": "Total payable amount (TL)"
+    },
+    "extra_fields": {
+      "type": "array",
+      "description": "Document-type specific fields extracted by AI (label + value)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "declaration_fields": {
+      "type": "array",
+      "description": "Declaration boxes extracted for this document (code + official label + group + value)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "line_items": {
+      "type": "array",
+      "description": "Extracted document lines",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "unit_price": {
+            "type": "number"
+          },
+          "kdv_rate": {
+            "type": "number"
+          },
+          "net_amount": {
+            "type": "number"
+          },
+          "kdv_amount": {
+            "type": "number"
+          },
+          "total_amount": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "file_uri": {
+      "type": "string",
+      "description": "Private storage uri of the uploaded file"
+    },
+    "file_name": {
+      "type": "string"
+    },
+    "file_hash": {
+      "type": "string",
+      "description": "SHA-256 fingerprint of the file content, used to detect duplicate uploads"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "uploaded",
+        "processing",
+        "review",
+        "confirmed",
+        "failed"
+      ],
+      "default": "uploaded",
+      "enumColors": [
+        "gray",
+        "blue",
+        "yellow",
+        "green",
+        "red"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "description": "Extraction confidence 0-100"
+    },
+    "extraction_notes": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "doc_type"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

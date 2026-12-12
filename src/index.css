@@ -1,0 +1,170 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 224 64% 33%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 215 19% 47%;
+    --accent: 224 64% 33%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 224 64% 33%;
+    --rail: 222 47% 11%;
+    --rail-foreground: 215 25% 65%;
+    --traffic-green: 142 71% 36%;
+    --traffic-amber: 32 95% 44%;
+    --traffic-red: 0 72% 51%;
+    --chart-1: 224 64% 33%;
+    --chart-2: 142 71% 36%;
+    --chart-3: 32 95% 44%;
+    --chart-4: 0 72% 51%;
+    --chart-5: 224 40% 70%;
+    --radius: 0.875rem;
+    --font-heading: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --stage: 220 55% 10%;
+    --stage-raised: 221 50% 13%;
+    --paper: 41 47% 93%;
+    --paper-alt: 42 42% 89%;
+    --paper-line: 41 34% 80%;
+    --ink: 221 49% 15%;
+    --ink-muted: 57 4% 40%;
+    --brass: 40 50% 57%;
+    --brass-deep: 41 60% 34%;
+    --sidebar-background: 222 47% 11%;
+    --sidebar-foreground: 215 25% 65%;
+    --sidebar-primary: 221 83% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 33% 17%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 217 33% 22%;
+    --sidebar-ring: 221 83% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .digits {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+  }
+}
+
+@layer utilities {
+  .font-lux {
+    font-family: "Fraunces", Georgia, "Times New Roman", serif;
+    letter-spacing: -0.02em;
+  }
+  .lux-up {
+    animation: lux-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .rail-bg {
+    background-color: hsl(var(--rail));
+  }
+  .rail-text {
+    color: hsl(var(--rail-foreground));
+  }
+  .traffic-green {
+    color: hsl(var(--traffic-green));
+  }
+  .traffic-amber {
+    color: hsl(var(--traffic-amber));
+  }
+  .traffic-red {
+    color: hsl(var(--traffic-red));
+  }
+  .bg-traffic-green {
+    background-color: hsl(var(--traffic-green));
+  }
+  .bg-traffic-amber {
+    background-color: hsl(var(--traffic-amber));
+  }
+  .bg-traffic-red {
+    background-color: hsl(var(--traffic-red));
+  }
+}
+
+@keyframes lux-up {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dash-dot-in {
+  0% {
+    opacity: 0.3;
+    transform: scale(0.82);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.dash-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dash-dot-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-dot {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

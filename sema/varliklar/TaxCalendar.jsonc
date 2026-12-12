@@ -1,0 +1,88 @@
+{
+  "name": "TaxCalendar",
+  "type": "object",
+  "properties": {
+    "doc_type": {
+      "type": "string",
+      "description": "Declaration type code the deadline belongs to"
+    },
+    "title_tr": {
+      "type": "string",
+      "description": "Deadline name as published by the tax office"
+    },
+    "periodicity": {
+      "type": "string",
+      "enum": [
+        "monthly",
+        "quarterly",
+        "annual"
+      ],
+      "default": "monthly",
+      "enumColors": [
+        "blue",
+        "purple",
+        "gray"
+      ]
+    },
+    "due_day": {
+      "type": "number",
+      "description": "Day of the following month the declaration is due"
+    },
+    "due_month": {
+      "type": "number",
+      "description": "Fixed month for annual declarations"
+    },
+    "offset_months": {
+      "type": "number",
+      "default": 1,
+      "description": "Months added to the period before the due date"
+    },
+    "valid_from": {
+      "type": "string",
+      "format": "date"
+    },
+    "valid_to": {
+      "type": "string",
+      "format": "date"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "doc_type",
+    "due_day"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

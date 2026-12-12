@@ -1,0 +1,41 @@
+# Bir kullanıcı için tek kullanımlık şifre belirleme bağlantısı üretir (e-posta gönderimi olmadığında).
+# Bağlantı yalnızca bu çalıştırmanın özet sayfasında (Summary) görünür; 24 saat geçerlidir, bir kez kullanılır.
+# Gereken GitHub gizli değeri: SUPABASE_SERVICE_ROLE_KEY
+name: Şifre bağlantısı
+
+on:
+  workflow_dispatch:
+    inputs:
+      email:
+        description: "Kullanıcının e-posta adresi"
+        type: string
+        required: true
+
+jobs:
+  baglanti:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: https://PROJE_REF.supabase.co
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      APP_URL: https://vergi.amwall.net
+      EPOSTA: ${{ inputs.email }}
+    steps:
+      - name: Bağlantı üret
+        run: |
+          set -euo pipefail
+          EPOSTA=$(echo "$EPOSTA" | tr '[:upper:]' '[:lower:]' | xargs)
+          GOVDE=$(jq -n --arg e "$EPOSTA" --arg r "$APP_URL/login" '{type:"recovery", email:$e, redirect_to:$r}')
+          KOD=$(curl -sS -o y.json -w "%{http_code}" -X POST "$SUPABASE_URL/auth/v1/admin/generate_link" \
+            -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
+            -H "Content-Type: application/json" -d "$GOVDE")
+          if [ "$KOD" != "200" ]; then echo "Hata: HTTP $KOD"; jq -r '.msg // .message // .error_description // .' y.json | head -c 300; exit 1; fi
+          HASH=$(jq -r '.hashed_token // .properties.hashed_token' y.json)
+          rm -f y.json
+          echo "Bağlantı üretildi — Summary sayfasına bakın."
+          {
+            echo "### Şifre belirleme bağlantısı"
+            echo ""
+            echo "Kullanıcı: \`$EPOSTA\` — 24 saat geçerli, tek kullanımlık."
+            echo ""
+            echo "$APP_URL/reset-password?token=$HASH&type=recovery"
+          } >> "$GITHUB_STEP_SUMMARY"

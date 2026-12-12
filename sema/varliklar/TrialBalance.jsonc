@@ -1,0 +1,164 @@
+{
+  "name": "TrialBalance",
+  "type": "object",
+  "properties": {
+    "company": {
+      "type": "string",
+      "description": "Company id"
+    },
+    "period_month": {
+      "type": "number",
+      "description": "Period month 1-12"
+    },
+    "period_year": {
+      "type": "number",
+      "description": "Period year"
+    },
+    "file_uri": {
+      "type": "string",
+      "description": "Private storage uri of the uploaded trial balance file"
+    },
+    "file_name": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "uploaded",
+        "analyzing",
+        "ready",
+        "failed"
+      ],
+      "default": "uploaded"
+    },
+    "accounts": {
+      "type": "array",
+      "description": "Trial balance lines extracted from the file",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "debit": {
+            "type": "number"
+          },
+          "credit": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "account_count": {
+      "type": "number"
+    },
+    "total_debit": {
+      "type": "number"
+    },
+    "total_credit": {
+      "type": "number"
+    },
+    "difference": {
+      "type": "number",
+      "description": "Total debit minus total credit"
+    },
+    "checks": {
+      "type": "array",
+      "description": "Automated audit checks on the trial balance",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "warn",
+              "fail"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "score": {
+      "type": "number",
+      "description": "Analysis score 0-100"
+    },
+    "signal": {
+      "type": "string",
+      "enum": [
+        "green",
+        "yellow",
+        "red"
+      ],
+      "default": "red"
+    },
+    "opinion": {
+      "type": "string",
+      "description": "Professional accountant opinion on the trial balance"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "company"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

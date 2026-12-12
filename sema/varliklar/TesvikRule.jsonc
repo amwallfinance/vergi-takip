@@ -1,0 +1,78 @@
+{
+  "name": "TesvikRule",
+  "type": "object",
+  "properties": {
+    "kanun_no": {
+      "type": "string",
+      "description": "Law number of the incentive (e.g. 5510)"
+    },
+    "description": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string",
+      "enum": [
+        "percent_points_of_PEK",
+        "daily_amount_min_wage_based",
+        "full_employer_share"
+      ],
+      "default": "percent_points_of_PEK",
+      "enumColors": [
+        "blue",
+        "yellow",
+        "purple"
+      ]
+    },
+    "value": {
+      "type": "number",
+      "description": "Percent points or daily amount, depending on method"
+    },
+    "cap": {
+      "type": "number",
+      "description": "Upper limit of the incentive in TL (0 = no cap)"
+    },
+    "valid_from": {
+      "type": "string",
+      "format": "date"
+    },
+    "valid_to": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "kanun_no",
+    "method"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

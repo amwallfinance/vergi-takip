@@ -1,0 +1,141 @@
+{
+  "name": "ExtractedData",
+  "type": "object",
+  "properties": {
+    "document": {
+      "type": "string",
+      "description": "TaxDocument id"
+    },
+    "company": {
+      "type": "string"
+    },
+    "doc_type": {
+      "type": "string",
+      "description": "Declaration type code (KDV1, MUHSGK, ...)"
+    },
+    "period_year": {
+      "type": "number"
+    },
+    "period_month": {
+      "type": "number"
+    },
+    "version": {
+      "type": "number",
+      "default": 1
+    },
+    "fields": {
+      "type": "array",
+      "description": "One entry per declaration box, in form order",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string",
+            "description": "Form part the box belongs to (KURUMLAR: P1..P8)"
+          },
+          "value": {
+            "type": "string",
+            "description": "Plain value as read or entered"
+          },
+          "value_type": {
+            "type": "string",
+            "enum": [
+              "number",
+              "text",
+              "date",
+              "boolean"
+            ]
+          },
+          "is_negative": {
+            "type": "boolean",
+            "description": "The printed line carries a (-) deduction marker; the value itself is stored positive"
+          },
+          "raw_text": {
+            "type": "string",
+            "description": "Exactly what is printed on the document"
+          },
+          "source_label": {
+            "type": "string",
+            "description": "Turkish label printed next to the box"
+          },
+          "page": {
+            "type": "number"
+          },
+          "confidence": {
+            "type": "number"
+          },
+          "manual": {
+            "type": "boolean",
+            "description": "Value was edited by a human"
+          }
+        }
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "description": "Overall extraction confidence 0-1"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "document",
+    "doc_type"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

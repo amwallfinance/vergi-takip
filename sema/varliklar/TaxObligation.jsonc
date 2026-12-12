@@ -1,0 +1,122 @@
+{
+  "name": "TaxObligation",
+  "type": "object",
+  "properties": {
+    "company": {
+      "type": "string",
+      "description": "Company id"
+    },
+    "obligation_type": {
+      "type": "string",
+      "enum": [
+        "kdv",
+        "muhtasar",
+        "sgk",
+        "gecici_vergi"
+      ],
+      "default": "kdv",
+      "description": "Which tax / contribution this obligation is for"
+    },
+    "period_month": {
+      "type": "number",
+      "description": "Declared period month 1-12"
+    },
+    "period_year": {
+      "type": "number",
+      "description": "Declared period year"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Legal payment deadline (ISO)"
+    },
+    "amount_due": {
+      "type": "number",
+      "description": "Amount payable before penalties (TL)"
+    },
+    "penalty_amount": {
+      "type": "number",
+      "description": "Late payment penalty / late fee (TL)"
+    },
+    "paid_amount": {
+      "type": "number",
+      "description": "Amount actually paid (TL)"
+    },
+    "paid_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "partial",
+        "paid"
+      ],
+      "default": "pending"
+    },
+    "payment_file_uri": {
+      "type": "string",
+      "description": "Private storage uri of the payment receipt / declaration file"
+    },
+    "payment_file_name": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "company",
+    "obligation_type"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

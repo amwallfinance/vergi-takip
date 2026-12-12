@@ -1,0 +1,146 @@
+{
+  "name": "AuditFinding",
+  "type": "object",
+  "properties": {
+    "document": {
+      "type": "string",
+      "description": "TaxDocument id"
+    },
+    "company": {
+      "type": "string"
+    },
+    "doc_type": {
+      "type": "string"
+    },
+    "period_year": {
+      "type": "number"
+    },
+    "period_month": {
+      "type": "number"
+    },
+    "rule_code": {
+      "type": "string",
+      "description": "R/M/G/K/GV (draft) or P/X (cross) rule code"
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "cross"
+      ],
+      "default": "draft",
+      "enumColors": [
+        "blue",
+        "purple"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "error",
+        "warn",
+        "info"
+      ],
+      "default": "warn",
+      "enumColors": [
+        "red",
+        "yellow",
+        "gray"
+      ]
+    },
+    "title_tr": {
+      "type": "string"
+    },
+    "message_tr": {
+      "type": "string"
+    },
+    "field_code": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "resolved"
+      ],
+      "default": "open",
+      "enumColors": [
+        "yellow",
+        "green"
+      ]
+    },
+    "resolution_note": {
+      "type": "string"
+    },
+    "resolved_by": {
+      "type": "string"
+    },
+    "resolved_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "document",
+    "rule_code",
+    "severity"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    }
+  }
+}

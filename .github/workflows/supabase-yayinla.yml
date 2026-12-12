@@ -1,0 +1,41 @@
+# main dalına supabase/ altında değişiklik gönderildiğinde (veya elle çalıştırıldığında)
+# veritabanı değişikliklerini ve tüm Edge Function'ları Supabase projesine yayınlar.
+#
+# Gereken GitHub gizli değerleri (Settings → Secrets and variables → Actions):
+#   SUPABASE_ACCESS_TOKEN  — supabase.com/dashboard/account/tokens
+#   SUPABASE_DB_PASSWORD   — proje oluşturulurken belirlenen veritabanı şifresi (veritabanı değişiklikleri için)
+# Proje kimliği aşağıda (PROJE) sabittir.
+name: Supabase'e yayınla
+
+on:
+  push:
+    branches: [main]
+    paths: ['supabase/**', '.github/workflows/supabase-yayinla.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: supabase-yayinla
+  cancel-in-progress: false
+
+jobs:
+  yayinla:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      PROJE: PROJE_REF
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Veritabanı değişiklikleri (migrations)
+        if: ${{ env.SUPABASE_DB_PASSWORD != '' }}
+        run: |
+          supabase link --project-ref "$PROJE"
+          supabase db push --remote --yes
+
+      - name: Edge Functions
+        run: supabase functions deploy --remote="$PROJE" --use-api --yes

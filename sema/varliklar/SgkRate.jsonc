@@ -1,0 +1,67 @@
+{
+  "name": "SgkRate",
+  "type": "object",
+  "properties": {
+    "employee_pct": {
+      "type": "number",
+      "description": "Employee SGK share % (MY\u00d6)"
+    },
+    "employee_unemployment_pct": {
+      "type": "number",
+      "description": "Employee unemployment share %"
+    },
+    "employer_pct": {
+      "type": "number",
+      "description": "Employer SGK share %"
+    },
+    "employer_unemployment_pct": {
+      "type": "number",
+      "description": "Employer unemployment share %"
+    },
+    "valid_from": {
+      "type": "string",
+      "format": "date"
+    },
+    "valid_to": {
+      "type": "string",
+      "format": "date"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "valid_from"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

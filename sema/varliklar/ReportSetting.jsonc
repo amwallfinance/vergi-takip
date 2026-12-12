@@ -1,0 +1,69 @@
+{
+  "name": "ReportSetting",
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string",
+      "description": "Stable setting key used by the report engine (e.g. purchase_sales_red)"
+    },
+    "value": {
+      "type": "number",
+      "description": "Numeric threshold value"
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "percent",
+        "count",
+        "months",
+        "ratio"
+      ],
+      "default": "count",
+      "enumColors": [
+        "blue",
+        "purple",
+        "gray",
+        "yellow"
+      ]
+    },
+    "description_ar": {
+      "type": "string",
+      "description": "Arabic explanation shown to the admin"
+    }
+  },
+  "required": [
+    "key",
+    "value"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "name": "Company",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Company name"
+    },
+    "vkn": {
+      "type": "string",
+      "description": "Tax number VKN / TCKN (unique)"
+    },
+    "tax_office": {
+      "type": "string",
+      "description": "Tax office (Vergi Dairesi)"
+    },
+    "company_type": {
+      "type": "string",
+      "enum": [
+        "kurumlar",
+        "sahis_bilanco",
+        "sahis_isletme"
+      ],
+      "description": "kurumlar = Limited/Anonim; sahis_bilanco; sahis_isletme",
+      "default": "kurumlar"
+    },
+    "sgk_workplace_no": {
+      "type": "string",
+      "description": "SGK workplace registry number"
+    },
+    "muhtasar_period": {
+      "type": "string",
+      "enum": [
+        "monthly",
+        "quarterly"
+      ],
+      "default": "monthly"
+    },
+    "activity_code": {
+      "type": "string",
+      "description": "Activity code (faaliyet kodu)"
+    },
+    "capital_amount": {
+      "type": "number",
+      "description": "Capital amount (TL)"
+    },
+    "partners": {
+      "type": "array",
+      "description": "Partners with share percentages",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "share": {
+            "type": "number",
+            "description": "Share %"
+          }
+        }
+      }
+    },
+    "assigned_accountant": {
+      "type": "string",
+      "description": "User id of the assigned accountant"
+    },
+    "client_users": {
+      "type": "array",
+      "description": "User ids of client (business owner) users with read-only access",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "passive"
+      ],
+      "default": "active"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "vkn",
+    "company_type"
+  ]
+}

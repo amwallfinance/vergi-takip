@@ -1,0 +1,315 @@
+{
+  "name": "TaxDocument",
+  "type": "object",
+  "properties": {
+    "company": {
+      "type": "string",
+      "description": "Company id this declaration belongs to"
+    },
+    "company_vkn": {
+      "type": "string",
+      "description": "Tax number read from the document"
+    },
+    "company_name": {
+      "type": "string",
+      "description": "Taxpayer name read from the document"
+    },
+    "doc_type": {
+      "type": "string",
+      "enum": [
+        "KDV1",
+        "KDV2",
+        "MUHSGK",
+        "KURUM_GECICI",
+        "GELIR_GECICI",
+        "KURUMLAR",
+        "GELIR",
+        "DAMGA",
+        "TAHAKKUK",
+        "MAKBUZ",
+        "SGK_HIZMET",
+        "SGK_TAHAKKUK",
+        "GIB_TAHAKKUK",
+        "POS_REPORT",
+        "MIZAN",
+        "UNKNOWN"
+      ],
+      "default": "UNKNOWN",
+      "enumColors": [
+        "blue",
+        "blue",
+        "purple",
+        "yellow",
+        "yellow",
+        "yellow",
+        "yellow",
+        "gray",
+        "pink",
+        "pink",
+        "green",
+        "green",
+        "blue",
+        "green",
+        "purple",
+        "red"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "uploaded",
+        "processing",
+        "needs_type",
+        "needs_company",
+        "draft",
+        "approved",
+        "approved_with_note",
+        "rejected",
+        "superseded"
+      ],
+      "default": "uploaded",
+      "enumColors": [
+        "gray",
+        "blue",
+        "yellow",
+        "yellow",
+        "purple",
+        "green",
+        "green",
+        "red",
+        "gray"
+      ]
+    },
+    "period_year": {
+      "type": "number",
+      "description": "Declared period year"
+    },
+    "period_month": {
+      "type": "number",
+      "description": "Declared period month 1-12 (null for annual declarations)"
+    },
+    "period_quarter": {
+      "type": "number",
+      "description": "Declared period quarter 1-4 (provisional tax)"
+    },
+    "bank": {
+      "type": "string",
+      "description": "Bank printed on a POS report"
+    },
+    "member_merchant_no": {
+      "type": "string",
+      "description": "Member merchant number (\u00fcye i\u015fyeri no) printed on a POS report"
+    },
+    "card_sales_total": {
+      "type": "number",
+      "description": "Total card sales of the month, VAT included (TL), read from a POS report"
+    },
+    "isyeri_sicil_no": {
+      "type": "string",
+      "description": "SGK workplace registry number printed on the document"
+    },
+    "sicil_no_digits": {
+      "type": "string",
+      "description": "Digits only (26) of the SGK workplace registry number; links the document to a company"
+    },
+    "workplace": {
+      "type": "string",
+      "description": "CompanyWorkplace id of the SGK workplace the document belongs to"
+    },
+    "proposed_company": {
+      "type": "string",
+      "description": "Company proposed by workplace title match; the user has to confirm it"
+    },
+    "belge_cesidi": {
+      "type": "string",
+      "description": "SGK document kind (Belge \u00c7e\u015fidi / Belge T\u00fcr\u00fc)"
+    },
+    "mahiyet": {
+      "type": "string",
+      "description": "ASIL / EK / \u0130PTAL"
+    },
+    "kanun": {
+      "type": "string",
+      "description": "Law number the premiums are declared under (e.g. 05510)"
+    },
+    "fis_no": {
+      "type": "string",
+      "description": "Accrual slip number of an SGK TAHAKKUK"
+    },
+    "tahakkuk_no": {
+      "type": "string",
+      "description": "Tahakkuk fi\u015fi number printed on a G\u0130B accrual slip; the unique key of the slip"
+    },
+    "vergi_dairesi": {
+      "type": "string",
+      "description": "Tax office printed on a G\u0130B accrual slip"
+    },
+    "ana_vergi_kodu": {
+      "type": "string",
+      "description": "Main tax code of a G\u0130B slip (0015 KDV, 0003 STPJ, 0033 KGV, 1046 TDMG, 1047 DVER, 1048 damga)"
+    },
+    "ana_vergi_adi": {
+      "type": "string",
+      "description": "Main tax name printed next to the code"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Vade printed on the G\u0130B slip: the legal payment deadline of the accrued amount"
+    },
+    "linked_document": {
+      "type": "string",
+      "description": "Id of the declaration a G\u0130B accrual slip belongs to"
+    },
+    "period_key": {
+      "type": "string",
+      "description": "company + workplace + period + document kind + law + mahiyet, used to detect a duplicate SGK document"
+    },
+    "mizan_basis": {
+      "type": "string",
+      "enum": [
+        "cumulative",
+        "monthly"
+      ],
+      "default": "cumulative",
+      "description": "Mizan type: cumulative = January..month, monthly = the month only",
+      "enumColors": [
+        "blue",
+        "purple"
+      ]
+    },
+    "mizan_account_count": {
+      "type": "number",
+      "description": "Number of account rows read from the mizan"
+    },
+    "is_correction": {
+      "type": "boolean",
+      "default": false,
+      "description": "This document replaces an already approved declaration"
+    },
+    "confidence": {
+      "type": "number",
+      "description": "Classification confidence 0-1"
+    },
+    "evidence": {
+      "type": "string",
+      "description": "Title text found on the document that decided the type"
+    },
+    "file_uri": {
+      "type": "string",
+      "description": "Private storage uri of the uploaded file"
+    },
+    "file_name": {
+      "type": "string"
+    },
+    "file_hash": {
+      "type": "string",
+      "description": "SHA-256 of the file, used to reject re-uploads"
+    },
+    "file_mime": {
+      "type": "string"
+    },
+    "version": {
+      "type": "number",
+      "default": 1
+    },
+    "supersedes": {
+      "type": "string",
+      "description": "Id of the approved declaration this version corrects"
+    },
+    "superseded_by": {
+      "type": "string",
+      "description": "Id of the declaration that replaced this one"
+    },
+    "duplicate_of": {
+      "type": "string",
+      "description": "Id of an approved declaration with the same company + type + period"
+    },
+    "duplicate_action": {
+      "type": "string",
+      "enum": [
+        "",
+        "correction",
+        "duplicate"
+      ],
+      "default": "",
+      "description": "How the user resolved the duplicate warning"
+    },
+    "extracted_id": {
+      "type": "string",
+      "description": "Id of the ExtractedData record holding the read fields"
+    },
+    "approved_by": {
+      "type": "string",
+      "description": "Email of the user who approved it"
+    },
+    "approved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "approval_note": {
+      "type": "string",
+      "description": "Reason recorded when approving with open errors"
+    },
+    "error": {
+      "type": "string",
+      "description": "Last pipeline error"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "doc_type",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

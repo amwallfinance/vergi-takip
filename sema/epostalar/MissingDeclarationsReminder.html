@@ -1,0 +1,51 @@
+<mjml>
+  <mj-head>
+    <mj-title>{{period_label}} beyanları henüz yüklenmedi</mj-title>
+    <mj-preview>{{missing_count}} şirket için beyan bekleniyor</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="Inter, Helvetica, Arial, sans-serif" />
+      <mj-section background-color="#ffffff" padding="0 36px" />
+      <mj-text color="#0f1729" font-size="15px" line-height="1.6" padding="0" />
+      <mj-button background-color="#2463eb" color="#ffffff" border-radius="6px" font-weight="700" inner-padding="14px 28px" align="left" />
+      <mj-class name="muted" color="#65758b" font-size="13px" />
+      <mj-class name="h" font-family="'IBM Plex Sans Arabic', Arial, sans-serif" font-weight="700" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#f9fafb">
+    <mj-section background-color="#2463eb" padding="22px 36px">
+      <mj-column>
+        <mj-image src="https://media.base44.com/images/public/6ac0bbee87d705ae06009933/e9a79e6d2_logo.png" alt="Vergi Takip" width="40px" align="left" padding="0" />
+        <mj-text color="#ffffff" font-size="15px" font-weight="700" padding="12px 0 0 0">Vergi Takip – Tax Compliance Monitor</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="40px 36px 12px">
+      <mj-column>
+        <mj-text mj-class="h" font-size="26px" line-height="1.25">{{first_name}}, {{period_label}} beyanları eksik</mj-text>
+        <mj-text mj-class="muted" padding="10px 0 0 0">{{missing_count}} aktif şirket için bu döneme ait beyan dosyası yüklenmemiş görünüyor.</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="8px 36px">
+      <mj-column background-color="#ffffff" border-radius="6px" padding="20px 24px">
+        <mj-text font-size="12px" color="#65758b" padding="0 0 6px 0">DÖNEM</mj-text>
+        <mj-text font-size="18px" font-weight="700" padding="0 0 14px 0">{{period_label}}</mj-text>
+        <mj-text font-size="12px" color="#65758b" padding="0 0 6px 0">BEYANI EKSİK ŞİRKETLER</mj-text>
+        <mj-text font-size="14px" line-height="1.7" padding="0">{{companies}}</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="24px 36px 8px">
+      <mj-column>
+        <mj-button align="left" href="{{app_url}}/upload">Beyanları yükle</mj-button>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="16px 36px 36px">
+      <mj-column>
+        <mj-divider border-color="#e5e7eb" padding="0 0 16px 0" />
+        <mj-text mj-class="muted" font-size="12px" line-height="1.6">Bu hatırlatma her ayın 28'inde otomatik gönderilir. Listeyi kontrol edip beyanları yükledikten sonra bu e-postayı dikkate almayabilirsiniz.</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

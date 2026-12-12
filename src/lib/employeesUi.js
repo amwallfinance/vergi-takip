@@ -1,0 +1,101 @@
+// UI strings for the employees & payroll screen (ar / tr / en).
+
+export const EMPLOYEES_UI = {
+  title: { ar: "الموظفون والرواتب", tr: "Personel ve bordro", en: "Employees & payroll" },
+  subtitle: {
+    ar: "سجل الموظفين مع احتساب صافي الراتب وتكلفة صاحب العمل واشتراكات SGK",
+    tr: "Net ücret, işveren maliyeti ve SGK primleri ile personel kaydı",
+    en: "Employee register with net pay, employer cost and SGK contributions",
+  },
+  company: { ar: "الشركة", tr: "Şirket", en: "Company" },
+  search: { ar: "بحث بالاسم أو المنصب", tr: "İsim veya pozisyonda ara", en: "Search by name or position" },
+  add: { ar: "إضافة موظف", tr: "Personel ekle", en: "Add employee" },
+  edit: { ar: "تعديل الموظف", tr: "Personeli düzenle", en: "Edit employee" },
+  list: { ar: "قائمة الموظفين", tr: "Personel listesi", en: "Employee list" },
+  empty: { ar: "لا يوجد موظفون لهذه الشركة", tr: "Bu şirkette personel yok", en: "No employees for this company" },
+  empty_hint: {
+    ar: "أضف الموظفين لاحتساب الرواتب واشتراكات SGK",
+    tr: "Bordro ve SGK primlerini hesaplamak için personel ekleyin",
+    en: "Add employees to calculate payroll and SGK contributions",
+  },
+  no_company: { ar: "أضف شركة أولاً من صفحة الشركات", tr: "Önce Şirketler sayfasından şirket ekleyin", en: "Add a company first from the companies page" },
+  name: { ar: "الاسم الكامل", tr: "Ad soyad", en: "Full name" },
+  tckn: { ar: "الرقم القومي (TCKN)", tr: "TCKN", en: "TCKN" },
+  position: { ar: "المنصب", tr: "Pozisyon", en: "Position" },
+  hire_date: { ar: "تاريخ بدء العمل", tr: "İşe giriş tarihi", en: "Hire date" },
+  gross: { ar: "الأجر الإجمالي", tr: "Brüt ücret", en: "Gross salary" },
+  sgk_employee: { ar: "SGK الموظف", tr: "SGK işçi payı", en: "SGK employee" },
+  sgk_employer: { ar: "SGK صاحب العمل", tr: "SGK işveren payı", en: "SGK employer" },
+  income_tax: { ar: "ضريبة الدخل", tr: "Gelir vergisi", en: "Income tax" },
+  stamp: { ar: "دمغة", tr: "Damga", en: "Stamp tax" },
+  net: { ar: "الصافي", tr: "Net ücret", en: "Net pay" },
+  employer_cost: { ar: "تكلفة صاحب العمل", tr: "İşveren maliyeti", en: "Employer cost" },
+  headcount: { ar: "عدد الموظفين النشطين", tr: "Aktif personel", en: "Active employees" },
+  total_gross: { ar: "إجمالي الأجور", tr: "Toplam brüt", en: "Total gross" },
+  total_net: { ar: "إجمالي الصافي", tr: "Toplam net", en: "Total net" },
+  total_cost: { ar: "إجمالي تكلفة صاحب العمل", tr: "Toplam işveren maliyeti", en: "Total employer cost" },
+  total_sgk: { ar: "إجمالي SGK (موظف + صاحب عمل)", tr: "Toplam SGK (işçi + işveren)", en: "Total SGK (employee + employer)" },
+  status: { ar: "الحالة", tr: "Durum", en: "Status" },
+  active: { ar: "نشط", tr: "Aktif", en: "Active" },
+  passive: { ar: "غير نشط", tr: "Pasif", en: "Inactive" },
+  all_statuses: { ar: "كل الحالات", tr: "Tüm durumlar", en: "All statuses" },
+  incentive: { ar: "حافز 5510", tr: "5510 teşviki", en: "5510 incentive" },
+  incentive_hint: {
+    ar: "يُخفّض حصة صاحب العمل من SGK",
+    tr: "İşveren SGK payını düşürür",
+    en: "Reduces the employer SGK share",
+  },
+  income_tax_rate: { ar: "نسبة ضريبة الدخل %", tr: "Gelir vergisi oranı %", en: "Income tax rate %" },
+  stamp_tax_rate: { ar: "نسبة الدمغة %", tr: "Damga oranı %", en: "Stamp tax rate %" },
+  work_permit: { ar: "انتهاء تصريح العمل", tr: "Çalışma izni bitişi", en: "Work permit expiry" },
+  permit_warning: { ar: "تصريح العمل ينتهي قريباً", tr: "Çalışma izni yakında bitiyor", en: "Work permit expiring soon" },
+  permit_expired: { ar: "تصريح العمل منتهٍ", tr: "Çalışma izni bitti", en: "Work permit expired" },
+  notes: { ar: "ملاحظات", tr: "Notlar", en: "Notes" },
+  delete_confirm: { ar: "حذف الموظف؟", tr: "Personel silinsin mi?", en: "Delete employee?" },
+  delete_hint: {
+    ar: "سيُحذف سجل الموظف ولا يمكن التراجع",
+    tr: "Personel kaydı silinir, geri alınamaz",
+    en: "The employee record is removed and cannot be undone",
+  },
+  saved: { ar: "تم حفظ بيانات الموظف", tr: "Personel kaydedildi", en: "Employee saved" },
+  deleted: { ar: "تم حذف الموظف", tr: "Personel silindi", en: "Employee deleted" },
+  name_required: { ar: "الاسم مطلوب", tr: "Ad soyad gerekli", en: "Name is required" },
+  salary_required: { ar: "الأجر الإجمالي مطلوب", tr: "Brüt ücret gerekli", en: "Gross salary is required" },
+  import_sgk: {
+    ar: "استيراد من قائمة SGK",
+    tr: "SGK listesinden içe aktar",
+    en: "Import from SGK list",
+  },
+  import_hint: {
+    ar: "ارفع ملف SGK Hizmet Listesi (PDF أو Excel أو صورة) لسحب الموظفين وحفظهم في سجل هذه الشركة",
+    tr: "Bu şirketin personel kaydına aktarmak için SGK Hizmet Listesi dosyasını (PDF, Excel veya görüntü) yükleyin",
+    en: "Upload the SGK Hizmet Listesi file (PDF, Excel or image) to pull the employees into this company's register",
+  },
+  import_choose: {
+    ar: "اختر ملف قائمة الخدمات",
+    tr: "Hizmet listesi dosyası seç",
+    en: "Choose the service list file",
+  },
+  import_working: { ar: "جارٍ سحب البيانات…", tr: "Veriler okunuyor…", en: "Reading data…" },
+  import_new: { ar: "جديد", tr: "Yeni", en: "New" },
+  import_update: { ar: "تحديث", tr: "Güncelleme", en: "Update" },
+  import_state: { ar: "الإجراء", tr: "İşlem", en: "Action" },
+  import_run: { ar: "استيراد الموظفين", tr: "Personeli içe aktar", en: "Import employees" },
+  import_done: { ar: "تم استيراد بيانات SGK", tr: "SGK verileri aktarıldı", en: "SGK data imported" },
+  import_empty: {
+    ar: "لم يُعثر على موظفين في الملف",
+    tr: "Dosyada personel satırı bulunamadı",
+    en: "No employee rows found in the file",
+  },
+  payroll_note: {
+    ar: "التقدير يعتمد على نسب SGK وضريبة الدخل المسجّلة لكل موظف",
+    tr: "Tahmin, her personel için girilen SGK ve gelir vergisi oranlarına dayanır",
+    en: "Estimates follow each employee's SGK and income tax rates",
+  },
+};
+
+export function et(lang, key) {
+  const entry = EMPLOYEES_UI[key];
+  if (!entry) return key;
+  return entry[lang] || entry.en || key;
+}

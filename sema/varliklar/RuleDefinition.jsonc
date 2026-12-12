@@ -1,0 +1,85 @@
+{
+  "name": "RuleDefinition",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string",
+      "description": "Rule code: R/M/G/K/GV run on the draft, P/X run on approval"
+    },
+    "doc_type": {
+      "type": "string",
+      "description": "Declaration type the rule applies to, or ALL"
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "cross"
+      ],
+      "default": "draft",
+      "enumColors": [
+        "blue",
+        "purple"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "error",
+        "warn",
+        "info"
+      ],
+      "default": "warn",
+      "enumColors": [
+        "red",
+        "yellow",
+        "gray"
+      ]
+    },
+    "title_tr": {
+      "type": "string"
+    },
+    "description_tr": {
+      "type": "string"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "code",
+    "title_tr"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

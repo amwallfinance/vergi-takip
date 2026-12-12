@@ -1,0 +1,409 @@
+{
+ "User": {
+  "tablo": "app_user",
+  "kolonlar": {
+   "email": "text",
+   "full_name": "text",
+   "disabled": "boolean",
+   "role": "text",
+   "language": "text"
+  }
+ },
+ "AuditFinding": {
+  "tablo": "audit_finding",
+  "kolonlar": {
+   "document": "text",
+   "company": "text",
+   "doc_type": "text",
+   "period_year": "numeric",
+   "period_month": "numeric",
+   "rule_code": "text",
+   "phase": "text",
+   "severity": "text",
+   "title_tr": "text",
+   "message_tr": "text",
+   "field_code": "text",
+   "status": "text",
+   "resolution_note": "text",
+   "resolved_by": "text",
+   "resolved_at": "text"
+  }
+ },
+ "Company": {
+  "tablo": "company",
+  "kolonlar": {
+   "name": "text",
+   "vkn": "text",
+   "tax_office": "text",
+   "company_type": "text",
+   "sgk_workplace_no": "text",
+   "muhtasar_period": "text",
+   "activity_code": "text",
+   "capital_amount": "numeric",
+   "partners": "jsonb",
+   "assigned_accountant": "text",
+   "client_users": "jsonb",
+   "status": "text",
+   "notes": "text"
+  }
+ },
+ "CompanyDocument": {
+  "tablo": "company_document",
+  "kolonlar": {
+   "company": "text",
+   "title": "text",
+   "category": "text",
+   "file_uri": "text",
+   "file_name": "text",
+   "file_size": "numeric",
+   "issue_date": "text",
+   "expiry_date": "text",
+   "notes": "text"
+  }
+ },
+ "CompanyWorkplace": {
+  "tablo": "company_workplace",
+  "kolonlar": {
+   "company_id": "text",
+   "sicil_no_raw": "text",
+   "sicil_no_digits": "text",
+   "unvan": "text",
+   "sgm": "text",
+   "address": "text",
+   "active": "boolean"
+  }
+ },
+ "Document": {
+  "tablo": "document",
+  "kolonlar": {
+   "company": "text",
+   "doc_type": "text",
+   "doc_date": "text",
+   "period_month": "numeric",
+   "period_year": "numeric",
+   "doc_number": "text",
+   "counterparty_name": "text",
+   "counterparty_vkn": "text",
+   "net_amount": "numeric",
+   "kdv_rate": "numeric",
+   "kdv_amount": "numeric",
+   "stopaj_amount": "numeric",
+   "total_amount": "numeric",
+   "extra_fields": "jsonb",
+   "declaration_fields": "jsonb",
+   "line_items": "jsonb",
+   "file_uri": "text",
+   "file_name": "text",
+   "file_hash": "text",
+   "status": "text",
+   "confidence": "numeric",
+   "extraction_notes": "text",
+   "notes": "text"
+  }
+ },
+ "DocumentLine": {
+  "tablo": "document_line",
+  "kolonlar": {
+   "document": "text",
+   "company": "text",
+   "doc_type": "text",
+   "line_type": "text",
+   "index": "numeric",
+   "page": "numeric",
+   "raw_text": "text",
+   "confidence": "numeric",
+   "values": "jsonb"
+  }
+ },
+ "EditLog": {
+  "tablo": "edit_log",
+  "kolonlar": {
+   "document": "text",
+   "company": "text",
+   "field_code": "text",
+   "field_label": "text",
+   "old_value": "text",
+   "new_value": "text",
+   "reason": "text",
+   "user_id": "text",
+   "user_email": "text",
+   "edited_at": "text"
+  }
+ },
+ "Employee": {
+  "tablo": "employee",
+  "kolonlar": {
+   "company": "text",
+   "full_name": "text",
+   "tckn": "text",
+   "position": "text",
+   "hire_date": "text",
+   "gross_salary": "numeric",
+   "income_tax_rate": "numeric",
+   "stamp_tax_rate": "numeric",
+   "incentive_5510": "boolean",
+   "work_permit_expiry": "text",
+   "status": "text",
+   "notes": "text"
+  }
+ },
+ "ExtractedData": {
+  "tablo": "extracted_data",
+  "kolonlar": {
+   "document": "text",
+   "company": "text",
+   "doc_type": "text",
+   "period_year": "numeric",
+   "period_month": "numeric",
+   "version": "numeric",
+   "fields": "jsonb",
+   "confidence": "numeric",
+   "notes": "text"
+  }
+ },
+ "MizanBalanceRule": {
+  "tablo": "mizan_balance_rule",
+  "kolonlar": {
+   "code": "text",
+   "account": "text",
+   "label_tr": "text",
+   "expected_side": "text",
+   "note_tr": "text",
+   "active": "boolean"
+  }
+ },
+ "RentContract": {
+  "tablo": "rent_contract",
+  "kolonlar": {
+   "company": "text",
+   "landlord_name": "text",
+   "landlord_type": "text",
+   "monthly_rent_amount": "numeric",
+   "payment_frequency": "text",
+   "declaration_frequency": "text",
+   "subject_to_stopaj": "boolean",
+   "subject_to_kdv": "boolean",
+   "start_date": "text",
+   "end_date": "text"
+  }
+ },
+ "ReportSetting": {
+  "tablo": "report_setting",
+  "kolonlar": {
+   "key": "text",
+   "value": "numeric",
+   "unit": "text",
+   "description_ar": "text"
+  }
+ },
+ "RuleDefinition": {
+  "tablo": "rule_definition",
+  "kolonlar": {
+   "code": "text",
+   "doc_type": "text",
+   "phase": "text",
+   "severity": "text",
+   "title_tr": "text",
+   "description_tr": "text",
+   "active": "boolean"
+  }
+ },
+ "Settings": {
+  "tablo": "settings",
+  "kolonlar": {
+   "kdv_rates": "jsonb",
+   "corporate_tax_rate": "numeric",
+   "domestic_min_corp_tax": "numeric",
+   "gkv_rate_sahis": "numeric",
+   "rent_stopaj_rate": "numeric",
+   "sgk_short_term": "numeric",
+   "sgk_myo": "numeric",
+   "sgk_gss": "numeric",
+   "sgk_unemployment": "numeric",
+   "employee_share": "numeric",
+   "sgk_5510_incentive": "numeric",
+   "tolerance": "numeric",
+   "work_permit_alert_days": "jsonb",
+   "deadline_kdv": "numeric",
+   "deadline_muhtasar": "numeric",
+   "deadline_sgk": "text",
+   "deadline_gkv": "text",
+   "deadline_kurumlar": "text",
+   "deadline_gelir": "text",
+   "threshold_green": "numeric",
+   "threshold_yellow": "numeric",
+   "threshold_red": "numeric"
+  }
+ },
+ "SgkRate": {
+  "tablo": "sgk_rate",
+  "kolonlar": {
+   "employee_pct": "numeric",
+   "employee_unemployment_pct": "numeric",
+   "employer_pct": "numeric",
+   "employer_unemployment_pct": "numeric",
+   "valid_from": "text",
+   "valid_to": "text",
+   "note": "text"
+  }
+ },
+ "Subscription": {
+  "tablo": "subscription",
+  "kolonlar": {
+   "user_id": "text",
+   "user_email": "text",
+   "plan": "text",
+   "billing_cycle": "text",
+   "status": "text",
+   "amount": "numeric",
+   "currency": "text",
+   "stripe_customer_id": "text",
+   "stripe_subscription_id": "text",
+   "current_period_end": "text",
+   "cancel_at_period_end": "boolean"
+  }
+ },
+ "Task": {
+  "tablo": "task",
+  "kolonlar": {
+   "title": "text",
+   "description": "text",
+   "company": "text",
+   "due_date": "text",
+   "priority": "text",
+   "status": "text",
+   "assigned_accountant": "text"
+  }
+ },
+ "TaxCalendar": {
+  "tablo": "tax_calendar",
+  "kolonlar": {
+   "doc_type": "text",
+   "title_tr": "text",
+   "periodicity": "text",
+   "due_day": "numeric",
+   "due_month": "numeric",
+   "offset_months": "numeric",
+   "valid_from": "text",
+   "valid_to": "text",
+   "active": "boolean"
+  }
+ },
+ "TaxDocument": {
+  "tablo": "tax_document",
+  "kolonlar": {
+   "company": "text",
+   "company_vkn": "text",
+   "company_name": "text",
+   "doc_type": "text",
+   "status": "text",
+   "period_year": "numeric",
+   "period_month": "numeric",
+   "period_quarter": "numeric",
+   "bank": "text",
+   "member_merchant_no": "text",
+   "card_sales_total": "numeric",
+   "isyeri_sicil_no": "text",
+   "sicil_no_digits": "text",
+   "workplace": "text",
+   "proposed_company": "text",
+   "belge_cesidi": "text",
+   "mahiyet": "text",
+   "kanun": "text",
+   "fis_no": "text",
+   "tahakkuk_no": "text",
+   "vergi_dairesi": "text",
+   "ana_vergi_kodu": "text",
+   "ana_vergi_adi": "text",
+   "due_date": "text",
+   "linked_document": "text",
+   "period_key": "text",
+   "mizan_basis": "text",
+   "mizan_account_count": "numeric",
+   "is_correction": "boolean",
+   "confidence": "numeric",
+   "evidence": "text",
+   "file_uri": "text",
+   "file_name": "text",
+   "file_hash": "text",
+   "file_mime": "text",
+   "version": "numeric",
+   "supersedes": "text",
+   "superseded_by": "text",
+   "duplicate_of": "text",
+   "duplicate_action": "text",
+   "extracted_id": "text",
+   "approved_by": "text",
+   "approved_at": "text",
+   "approval_note": "text",
+   "error": "text",
+   "notes": "text"
+  }
+ },
+ "TaxObligation": {
+  "tablo": "tax_obligation",
+  "kolonlar": {
+   "company": "text",
+   "obligation_type": "text",
+   "period_month": "numeric",
+   "period_year": "numeric",
+   "due_date": "text",
+   "amount_due": "numeric",
+   "penalty_amount": "numeric",
+   "paid_amount": "numeric",
+   "paid_date": "text",
+   "status": "text",
+   "payment_file_uri": "text",
+   "payment_file_name": "text",
+   "notes": "text"
+  }
+ },
+ "TaxSetting": {
+  "tablo": "tax_setting",
+  "kolonlar": {
+   "key": "text",
+   "label_tr": "text",
+   "group": "text",
+   "value": "numeric",
+   "value_text": "text",
+   "unit": "text",
+   "brackets": "jsonb",
+   "valid_from": "text",
+   "valid_to": "text",
+   "note": "text"
+  }
+ },
+ "TesvikRule": {
+  "tablo": "tesvik_rule",
+  "kolonlar": {
+   "kanun_no": "text",
+   "description": "text",
+   "method": "text",
+   "value": "numeric",
+   "cap": "numeric",
+   "valid_from": "text",
+   "valid_to": "text"
+  }
+ },
+ "TrialBalance": {
+  "tablo": "trial_balance",
+  "kolonlar": {
+   "company": "text",
+   "period_month": "numeric",
+   "period_year": "numeric",
+   "file_uri": "text",
+   "file_name": "text",
+   "status": "text",
+   "accounts": "jsonb",
+   "account_count": "numeric",
+   "total_debit": "numeric",
+   "total_credit": "numeric",
+   "difference": "numeric",
+   "checks": "jsonb",
+   "score": "numeric",
+   "signal": "text",
+   "opinion": "text",
+   "notes": "text"
+  }
+ }
+}

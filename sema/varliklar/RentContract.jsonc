@@ -1,0 +1,65 @@
+{
+  "name": "RentContract",
+  "type": "object",
+  "properties": {
+    "company": {
+      "type": "string",
+      "description": "Company id this contract belongs to"
+    },
+    "landlord_name": {
+      "type": "string",
+      "description": "Landlord name"
+    },
+    "landlord_type": {
+      "type": "string",
+      "enum": [
+        "individual",
+        "company"
+      ],
+      "description": "individual = ger\u00e7ek ki\u015fi, company = t\u00fczel ki\u015fi"
+    },
+    "monthly_rent_amount": {
+      "type": "number",
+      "description": "Monthly rent amount (TL)"
+    },
+    "payment_frequency": {
+      "type": "string",
+      "enum": [
+        "monthly",
+        "annually",
+        "other"
+      ],
+      "default": "monthly"
+    },
+    "declaration_frequency": {
+      "type": "string",
+      "enum": [
+        "monthly",
+        "quarterly"
+      ],
+      "default": "monthly"
+    },
+    "subject_to_stopaj": {
+      "type": "boolean",
+      "description": "Auto: yes if landlord is individual"
+    },
+    "subject_to_kdv": {
+      "type": "boolean",
+      "description": "Auto: yes if landlord is company"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "company",
+    "landlord_name",
+    "landlord_type",
+    "monthly_rent_amount"
+  ]
+}

@@ -1,0 +1,56 @@
+# Supabase proje ayarları (yerel geliştirme + `supabase functions deploy`)
+project_id = "vergi-takip"
+
+[api]
+schemas = ["public"]
+max_rows = 1000
+
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173/**"]
+# Herkese açık kayıt: yeni hesaplar "client" rolüyle açılır ve yalnızca kendi şirketlerini görür.
+# E-posta doğrulaması açık (6 haneli kod, Resend SMTP üzerinden).
+enable_signup = true
+
+[auth.email]
+enable_confirmations = true
+
+[auth.external.google]
+enabled = true
+client_id = "env(GOOGLE_CLIENT_ID)"
+secret = "env(GOOGLE_CLIENT_SECRET)"
+
+[storage]
+file_size_limit = "50MiB"
+
+[edge_runtime]
+policy = "per_worker"
+
+# Yetkilendirme her fonksiyonun içinde (_shared/base44.ts → auth.me()) yapılır;
+# zamanlanmış görevler x-cron-secret ile çağırır. Bu yüzden ağ geçidi JWT kontrolü kapalı.
+[functions.analyzeTrialBalance]
+verify_jwt = false
+
+[functions.classifyTaxDeclaration]
+verify_jwt = false
+
+[functions.extractDocument]
+verify_jwt = false
+
+[functions.extractTaxDeclaration]
+verify_jwt = false
+
+[functions.getCompanyPanel]
+verify_jwt = false
+
+[functions.importSgkList]
+verify_jwt = false
+
+[functions.linkSgkWorkplaces]
+verify_jwt = false
+
+[functions.sendMissingDeclarationsReminder]
+verify_jwt = false
+
+[functions.manageAppUsers]
+verify_jwt = false

@@ -1,0 +1,78 @@
+# Supabase giriş (Auth) ayarları ve Edge Function gizli değerleri — elle çalıştırılır.
+# Gereken GitHub gizli değeri: SUPABASE_ACCESS_TOKEN
+# İsteğe bağlı (varsa uygulanır):
+#   RESEND_API_KEY                         — e-posta (giriş kodları SMTP ile + hatırlatma e-postaları)
+#   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET — "Google ile giriş"
+#   ANTHROPIC_API_KEY                      — beyanname/mizan okuma (yapay zekâ)
+name: Supabase ayarları
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_url:
+        description: "Uygulamanın yayındaki adresi"
+        type: string
+        default: "https://vergi.amwall.net"
+      gonderen:
+        description: "E-posta göndereni"
+        type: string
+        default: "vergi@amwall.net"
+
+jobs:
+  ayarla:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      PROJE: PROJE_REF
+      APP_URL: ${{ inputs.app_url }}
+      GONDEREN: ${{ inputs.gonderen }}
+    steps:
+      - name: Giriş ayarları (kayıt açık, e-posta doğrulaması, SMTP, Google)
+        run: |
+          set -euo pipefail
+          GOVDE=$(jq -n --arg url "$APP_URL" '{
+            site_url: $url,
+            uri_allow_list: ($url + "/**,http://localhost:5173/**"),
+            disable_signup: false,
+            password_min_length: 8,
+            mailer_otp_length: 6
+          }')
+          if [ -n "$RESEND_API_KEY" ]; then
+            # E-posta doğrulaması yalnızca gönderim çalışıyorsa açılır; kod şablonu {{ .Token }} içerir
+            GOVDE=$(echo "$GOVDE" | jq --arg k "$RESEND_API_KEY" --arg g "$GONDEREN" '. + {
+              mailer_autoconfirm: false,
+              smtp_host: "smtp.resend.com", smtp_port: "465", smtp_user: "resend", smtp_pass: $k,
+              smtp_admin_email: $g, smtp_sender_name: "Vergi Takip",
+              mailer_subjects_confirmation: "Doğrulama kodunuz / رمز التحقق",
+              mailer_templates_confirmation_content: "<p>Vergi Takip doğrulama kodunuz / رمز التحقق الخاص بك:</p><h2 style=\"letter-spacing:4px\">{{ .Token }}</h2>"
+            }')
+          else
+            GOVDE=$(echo "$GOVDE" | jq '. + {mailer_autoconfirm: true}')
+            echo "::warning::RESEND_API_KEY yok: e-posta doğrulaması kapalı kalıyor"
+          fi
+          if [ -n "$GOOGLE_CLIENT_ID" ] && [ -n "$GOOGLE_CLIENT_SECRET" ]; then
+            GOVDE=$(echo "$GOVDE" | jq --arg i "$GOOGLE_CLIENT_ID" --arg s "$GOOGLE_CLIENT_SECRET" '. + {
+              external_google_enabled: true, external_google_client_id: $i, external_google_secret: $s
+            }')
+          fi
+          KOD=$(curl -sS -o yanit.json -w "%{http_code}" -X PATCH "https://api.supabase.com/v1/projects/$PROJE/config/auth" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" -H "User-Agent: vergi-takip-ci" \
+            -d "$GOVDE")
+          echo "HTTP $KOD"
+          if [ "$KOD" -ge 300 ]; then head -c 400 yanit.json; echo; exit 1; fi
+          jq '{site_url, disable_signup, mailer_autoconfirm, smtp_host, external_google_enabled}' yanit.json
+      - name: Edge Function gizli değerleri
+        if: always()
+        run: |
+          set -euo pipefail
+          GOVDE=$(jq -n --arg url "$APP_URL" --arg g "Vergi Takip <$GONDEREN>" \
+            '[{name:"APP_URL", value:$url}, {name:"IZINLI_KAYNAKLAR", value:($url + ",http://localhost:5173")}, {name:"EPOSTA_GONDEREN", value:$g}]')
+          if [ -n "$RESEND_API_KEY" ]; then GOVDE=$(echo "$GOVDE" | jq --arg k "$RESEND_API_KEY" '. + [{name:"RESEND_API_KEY", value:$k}]'); fi
+          if [ -n "$ANTHROPIC_API_KEY" ]; then GOVDE=$(echo "$GOVDE" | jq --arg k "$ANTHROPIC_API_KEY" '. + [{name:"ANTHROPIC_API_KEY", value:$k}]'); fi
+          curl -fsS -X POST "https://api.supabase.com/v1/projects/$PROJE/secrets" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" -H "User-Agent: vergi-takip-ci" \
+            -d "$GOVDE" -w "\nHTTP %{http_code}\n"

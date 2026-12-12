@@ -1,0 +1,45 @@
+{
+  "description": "Her ay\u0131n 28'inde, o d\u00f6neme ait beyan\u0131 y\u00fcklenmemi\u015f aktif \u015firketler i\u00e7in e-posta hat\u0131rlatmas\u0131 g\u00f6nderir",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "0 9 28 * *",
+      "one_time_date": null,
+      "timezone": "Europe/Istanbul",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "name": "Missing Declarations Reminder",
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "missing_declarations_reminder",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "send_reminders": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "sendMissingDeclarationsReminder",
+            "args": {}
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Eksik beyanlar\u0131 kontrol et ve e-posta g\u00f6nder",
+            "description": "Beyan\u0131 olmayan \u015firketleri bulur, ekibe hat\u0131rlatma yollar"
+          }
+        }
+      }
+    ]
+  }
+}

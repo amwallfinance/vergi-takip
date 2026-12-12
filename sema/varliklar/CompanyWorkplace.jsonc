@@ -1,0 +1,87 @@
+{
+  "name": "CompanyWorkplace",
+  "type": "object",
+  "properties": {
+    "company_id": {
+      "type": "string",
+      "description": "Company id this SGK workplace belongs to"
+    },
+    "sicil_no_raw": {
+      "type": "string",
+      "description": "Workplace registry number exactly as printed, e.g. 270200909158118503437-50/000"
+    },
+    "sicil_no_digits": {
+      "type": "string",
+      "description": "Digits only (26), e.g. 27020090915811850343750000. The unique key that links SGK documents to the company"
+    },
+    "unvan": {
+      "type": "string",
+      "description": "Workplace title (\u0130\u015fyeri \u00dcnvan\u0131) as printed on the SGK documents"
+    },
+    "sgm": {
+      "type": "string",
+      "description": "Social security centre (SGM) printed on the SGK documents"
+    },
+    "address": {
+      "type": "string"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Deactivated workplaces stay on record but are no longer proposed"
+    }
+  },
+  "required": [
+    "company_id",
+    "sicil_no_digits"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

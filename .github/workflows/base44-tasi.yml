@@ -1,0 +1,53 @@
+# Base44 → Supabase veri taşıma. Yalnızca elle çalıştırılır:
+#   GitHub → Actions → "Base44'ten veri taşı" → Run workflow
+# Önce "kuru" (yalnızca okur ve sayar), sonra "gercek" ile çalıştırın. Tekrar çalıştırmak güvenlidir (çift kayıt oluşmaz).
+#
+# Gereken GitHub gizli değerleri (taşıma bitince silinebilir):
+#   BASE44_TOKEN               — Base44'te admin olarak girişliyken tarayıcı konsolunda: localStorage.getItem('base44_access_token')
+#   SUPABASE_SERVICE_ROLE_KEY  — Supabase → Project Settings → API Keys → secret key
+# İsteğe bağlı: BASE44_APP_ID (varsayılan aşağıda)
+name: Base44'ten veri taşı
+
+on:
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: "kuru = yalnızca oku ve say, gercek = Supabase'e yaz"
+        type: choice
+        options: [kuru, gercek]
+        default: kuru
+      dosyalar:
+        description: "Base44'teki yüklenmiş dosyaları da kopyala"
+        type: boolean
+        default: false
+      haric:
+        description: "Taşınmayacak tablolar (virgülle)"
+        type: string
+        default: ""
+
+concurrency:
+  group: base44-tasi
+  cancel-in-progress: false
+
+jobs:
+  tasi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      BASE44_APP_ID: ${{ secrets.BASE44_APP_ID || '6ac0bbee87d705ae06009933' }}
+      BASE44_TOKEN: ${{ secrets.BASE44_TOKEN }}
+      SUPABASE_URL: https://PROJE_REF.supabase.co
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Taşı (${{ inputs.mod }})
+        run: |
+          ARGS=""
+          if [ "${{ inputs.mod }}" = "kuru" ]; then ARGS="$ARGS --kuru"; fi
+          if [ "${{ inputs.dosyalar }}" != "true" ]; then ARGS="$ARGS --dosyalari-atla"; fi
+          node scripts/base44-tasi.mjs $ARGS --yedeksiz --haric="${{ inputs.haric }}"

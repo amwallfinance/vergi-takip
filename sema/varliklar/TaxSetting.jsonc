@@ -1,0 +1,111 @@
+{
+  "name": "TaxSetting",
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string",
+      "description": "Stable setting key, e.g. corporate_tax_rate"
+    },
+    "label_tr": {
+      "type": "string"
+    },
+    "group": {
+      "type": "string",
+      "enum": [
+        "rates",
+        "payroll",
+        "thresholds",
+        "calendar",
+        "mapping"
+      ],
+      "default": "rates",
+      "enumColors": [
+        "blue",
+        "purple",
+        "yellow",
+        "gray",
+        "green"
+      ]
+    },
+    "value": {
+      "type": "number",
+      "description": "Numeric value (rate in percent, amount in TL)"
+    },
+    "value_text": {
+      "type": "string",
+      "description": "Text value when the setting is not numeric"
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "percent",
+        "tl",
+        "count",
+        "text"
+      ],
+      "default": "percent"
+    },
+    "brackets": {
+      "type": "array",
+      "description": "Income tax brackets (tariff steps)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "up_to": {
+            "type": "number",
+            "description": "Upper bound of the bracket in TL, 0 = no limit"
+          },
+          "rate": {
+            "type": "number",
+            "description": "Rate in percent"
+          }
+        }
+      }
+    },
+    "valid_from": {
+      "type": "string",
+      "format": "date"
+    },
+    "valid_to": {
+      "type": "string",
+      "format": "date"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "key"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "accountant"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

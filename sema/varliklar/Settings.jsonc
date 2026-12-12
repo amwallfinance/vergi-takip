@@ -1,0 +1,130 @@
+{
+  "name": "Settings",
+  "type": "object",
+  "properties": {
+    "kdv_rates": {
+      "type": "array",
+      "description": "KDV rates (%)",
+      "items": {
+        "type": "number"
+      },
+      "default": [
+        1,
+        10,
+        20
+      ]
+    },
+    "corporate_tax_rate": {
+      "type": "number",
+      "default": 25,
+      "description": "Kurumlar vergisi %"
+    },
+    "domestic_min_corp_tax": {
+      "type": "number",
+      "default": 10,
+      "description": "Yurt i\u00e7i asgari kurumlar vergisi %"
+    },
+    "gkv_rate_sahis": {
+      "type": "number",
+      "default": 15,
+      "description": "Ge\u00e7ici vergi rate for \u015eah\u0131s %"
+    },
+    "rent_stopaj_rate": {
+      "type": "number",
+      "default": 20,
+      "description": "Rent stopaj %"
+    },
+    "sgk_short_term": {
+      "type": "number",
+      "default": 2.25,
+      "description": "SGK short-term %"
+    },
+    "sgk_myo": {
+      "type": "number",
+      "default": 21,
+      "description": "SGK MY\u00d6 %"
+    },
+    "sgk_gss": {
+      "type": "number",
+      "default": 12.5,
+      "description": "SGK GSS %"
+    },
+    "sgk_unemployment": {
+      "type": "number",
+      "default": 3,
+      "description": "SGK unemployment %"
+    },
+    "employee_share": {
+      "type": "number",
+      "default": 15,
+      "description": "Employee share % (14%+1%)"
+    },
+    "sgk_5510_incentive": {
+      "type": "number",
+      "default": 2,
+      "description": "5510 incentive deduction %"
+    },
+    "tolerance": {
+      "type": "number",
+      "default": 1,
+      "description": "Tolerance for differences (TL)"
+    },
+    "work_permit_alert_days": {
+      "type": "array",
+      "description": "Days before work-permit expiry to alert",
+      "items": {
+        "type": "number"
+      },
+      "default": [
+        60,
+        30
+      ]
+    },
+    "deadline_kdv": {
+      "type": "number",
+      "default": 28,
+      "description": "KDV filing day of month"
+    },
+    "deadline_muhtasar": {
+      "type": "number",
+      "default": 26,
+      "description": "Muhtasar ve Prim Hizmet day"
+    },
+    "deadline_sgk": {
+      "type": "string",
+      "default": "last day of following month",
+      "description": "SGK payment deadline"
+    },
+    "deadline_gkv": {
+      "type": "string",
+      "default": "17th of second month after quarter",
+      "description": "Ge\u00e7ici vergi deadline"
+    },
+    "deadline_kurumlar": {
+      "type": "string",
+      "default": "30 April",
+      "description": "Kurumlar vergisi deadline"
+    },
+    "deadline_gelir": {
+      "type": "string",
+      "default": "31 March",
+      "description": "Gelir vergisi deadline"
+    },
+    "threshold_green": {
+      "type": "number",
+      "default": 90,
+      "description": "Green signal \u2265 %"
+    },
+    "threshold_yellow": {
+      "type": "number",
+      "default": 70,
+      "description": "Yellow signal \u2265 % (red below)"
+    },
+    "threshold_red": {
+      "type": "number",
+      "default": 70,
+      "description": "Red signal < %"
+    }
+  },
+  "required": []
+}
