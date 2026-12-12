@@ -1,0 +1,37 @@
+# Supabase'in resmi güvenlik denetimini (Security Advisor) çalıştırır ve sonucu Summary sayfasına yazar.
+# Her pazartesi otomatik çalışır; elle de çalıştırılabilir. Gereken gizli değer: SUPABASE_ACCESS_TOKEN
+name: Güvenlik denetimi
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
+
+jobs:
+  denetim:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJE: ttvfqgaxdnooptluhyiu
+    steps:
+      - name: Supabase Security Advisor
+        run: |
+          set -euo pipefail
+          KOD=$(curl -sS -o s.json -w "%{http_code}" "https://api.supabase.com/v1/projects/$PROJE/advisors/security" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "User-Agent: vergi-takip-ci")
+          echo "HTTP $KOD"
+          if [ "$KOD" != "200" ]; then head -c 400 s.json; exit 1; fi
+          jq -r '.lints[] | "\(.level)\t\(.name)\t\(.detail)"' s.json | tee bulgular.tsv
+          {
+            echo "### Supabase güvenlik denetimi"
+            echo ""
+            if [ -s bulgular.tsv ]; then
+              echo "| Seviye | Kural | Ayrıntı |"; echo "|---|---|---|"
+              jq -r '.lints[] | "| \(.level) | \(.name) | \(.detail | gsub("\\|"; "/")) |"' s.json
+            else
+              echo "Bulgu yok ✅"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          if jq -e '[.lints[] | select(.level == "ERROR")] | length > 0' s.json >/dev/null; then
+            echo "::error::Kritik (ERROR) güvenlik bulgusu var"; exit 1
+          fi

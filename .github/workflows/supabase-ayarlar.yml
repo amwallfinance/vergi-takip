@@ -39,6 +39,9 @@ jobs:
             uri_allow_list: ($url + "/**,http://localhost:5173/**"),
             disable_signup: false,
             password_min_length: 8,
+            password_required_characters: "abcdefghijklmnopqrstuvwxyz:ABCDEFGHIJKLMNOPQRSTUVWXYZ:0123456789",
+            refresh_token_rotation_enabled: true,
+            security_refresh_token_reuse_interval: 10,
             mailer_otp_length: 6
           }')
           if [ -n "$RESEND_API_KEY" ]; then

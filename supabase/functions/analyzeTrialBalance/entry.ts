@@ -1,4 +1,5 @@
 import { createClientFromRequest } from '../_shared/base44.ts';
+import { yapayZekaKotasi } from '../_shared/kota.ts';
 
 const ACCOUNT_SCHEMA = {
   type: 'object',
@@ -107,6 +108,8 @@ export default async function (req) {
     const base44 = createClientFromRequest(req);
     const user = await base44.auth.me().catch((e) => (e.status === 401 ? null : Promise.reject(e)));
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    const kotaAsildi = await yapayZekaKotasi(base44, user);
+    if (kotaAsildi) return kotaAsildi;
 
     const { trial_balance_id, lang } = await req.json().catch(() => ({}));
     if (!trial_balance_id) return Response.json({ error: 'trial_balance_id is required' }, { status: 400 });
