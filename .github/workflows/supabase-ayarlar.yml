@@ -12,7 +12,7 @@ on:
       app_url:
         description: "Uygulamanın yayındaki adresi"
         type: string
-        default: "https://vergi.amwall.net"
+        default: "https://vergi-takip.vercel.app"
       gonderen:
         description: "E-posta göndereni"
         type: string

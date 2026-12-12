@@ -13,7 +13,7 @@
 
 | الجزء | المكان |
 |---|---|
-| الموقع | Vercel، الدومين المقترح `vergi.amwall.net` |
+| الموقع | https://vergi-takip.vercel.app (Vercel، ينشر تلقائياً من main). دومين خاص لاحقاً |
 | الكود | `amwallfinance/vergi-takip` |
 | قاعدة البيانات والدخول والملفات | Supabase: المشروع `ttvfqgaxdnooptluhyiu` (vergitakipsistem) في مؤسسة «AMWAL Vergi Takip» المجانية، بحساب Supabase ثانٍ، فرانكفورت. يُنقل إلى خطة مدفوعة عند الإطلاق. المفتاح العام `sb_publishable_dPkY86OTGnOtTKSOltwRQw_rvYkPGYo` مثبّت في `src/api/base44Client.js` |
 | البريد | Resend بالدومين `amwall.net`، والمرسل `vergi@amwall.net` |

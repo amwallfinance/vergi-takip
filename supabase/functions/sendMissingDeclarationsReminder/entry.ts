@@ -60,7 +60,7 @@ export default async function (req) {
       ? names.slice(0, 25).join(' · ') + ` · +${names.length - 25}`
       : names.join(' · ');
 
-    const appUrl = (Deno.env.get('APP_URL') || '').replace(/\/+$/, '') || 'https://vergi.amwall.net';
+    const appUrl = (Deno.env.get('APP_URL') || '').replace(/\/+$/, '') || 'https://vergi-takip.vercel.app';
 
     const dryRun = body.dry_run === true;
     if (dryRun) {
