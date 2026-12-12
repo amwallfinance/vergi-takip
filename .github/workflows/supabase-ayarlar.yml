@@ -68,6 +68,13 @@ jobs:
           echo "HTTP $KOD"
           if [ "$KOD" -ge 300 ]; then head -c 400 yanit.json; echo; exit 1; fi
           jq '{site_url, disable_signup, mailer_autoconfirm, smtp_host, external_google_enabled}' yanit.json
+      - name: Sızdırılmış şifre koruması (HaveIBeenPwned) — yalnızca ücretli planda
+        if: always()
+        run: |
+          KOD=$(curl -sS -o h.json -w "%{http_code}" -X PATCH "https://api.supabase.com/v1/projects/$PROJE/config/auth" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" -H "User-Agent: vergi-takip-ci" \
+            -d '{"password_hibp_enabled": true}')
+          if [ "$KOD" -lt 300 ]; then echo "Açıldı"; else echo "::warning::Açılamadı (HTTP $KOD) — Pro plan gerektirir: $(head -c 200 h.json)"; fi
       - name: Edge Function gizli değerleri
         if: always()
         run: |
