@@ -1,0 +1,59 @@
+# Tam yedek: veritabanı (şema + rol + tüm veriler: public, auth, storage) ve Storage'daki tüm dosyalar.
+# Sonuç bu çalıştırmanın "Artifacts" bölümüne zip olarak eklenir (90 gün saklanır; depo özel olduğu için yalnızca yetkililer indirebilir).
+# Gereken gizli değerler: SUPABASE_ACCESS_TOKEN, SUPABASE_DB_PASSWORD, SUPABASE_SERVICE_ROLE_KEY
+name: Yedek al
+
+on:
+  workflow_dispatch:
+
+jobs:
+  yedek:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      SUPABASE_URL: https://ttvfqgaxdnooptluhyiu.supabase.co
+      PROJE: ttvfqgaxdnooptluhyiu
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Veritabanı dökümü
+        run: |
+          set -euo pipefail
+          mkdir -p yedek
+          supabase link --project-ref "$PROJE"
+          supabase db dump --linked -f yedek/1_roller.sql --role-only
+          supabase db dump --linked -f yedek/2_sema.sql
+          supabase db dump --linked -f yedek/3_veri.sql --data-only --use-copy --schema public,auth,storage
+          ls -la yedek
+
+      - name: Dosyalar
+        run: |
+          npm ci --no-audit --no-fund
+          node scripts/dosya-yedek.mjs yedek/dosyalar
+
+      - name: Özet
+        run: |
+          {
+            echo "### Yedek"
+            echo ""
+            echo "- Tarih: $(date -u '+%Y-%m-%d %H:%M UTC')"
+            echo "- Veritabanı: $(du -sh yedek/*.sql | awk '{print $2": "$1}' | paste -sd ', ')"
+            echo "- Dosyalar: $(find yedek/dosyalar -type f | wc -l) adet, $(du -sh yedek/dosyalar | cut -f1)"
+            echo ""
+            echo "İndirmek için bu sayfanın altındaki **Artifacts** bölümünden \`vergi-takip-yedek\` dosyasını alın."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vergi-takip-yedek-${{ github.run_number }}
+          path: yedek/
+          retention-days: 90
