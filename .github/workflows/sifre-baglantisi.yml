@@ -15,7 +15,7 @@ jobs:
   baglanti:
     runs-on: ubuntu-latest
     env:
-      SUPABASE_URL: https://PROJE_REF.supabase.co
+      SUPABASE_URL: https://ttvfqgaxdnooptluhyiu.supabase.co
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       APP_URL: https://vergi.amwall.net
       EPOSTA: ${{ inputs.email }}

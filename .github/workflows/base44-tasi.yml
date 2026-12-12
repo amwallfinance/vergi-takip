@@ -36,7 +36,7 @@ jobs:
     env:
       BASE44_APP_ID: ${{ secrets.BASE44_APP_ID || '6ac0bbee87d705ae06009933' }}
       BASE44_TOKEN: ${{ secrets.BASE44_TOKEN }}
-      SUPABASE_URL: https://PROJE_REF.supabase.co
+      SUPABASE_URL: https://ttvfqgaxdnooptluhyiu.supabase.co
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
     steps:
       - uses: actions/checkout@v4

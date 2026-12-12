@@ -13,7 +13,8 @@ $DB -d vergitakip -q -v ON_ERROR_STOP=1 \
   -f supabase/migrations/20261212000002_kimlik.sql \
   -f supabase/migrations/20261212000003_yetkiler.sql \
   -f supabase/migrations/20261212000004_musteri_kapsami.sql \
-  -f <(sed -e '/^create extension if not exists pg_net/d' -e '/^create extension if not exists pg_cron/d' supabase/migrations/20261212000005_zamanlanmis_gorevler.sql) >/dev/null
+  -f <(sed -e '/^create extension if not exists pg_net/d' -e '/^create extension if not exists pg_cron/d' supabase/migrations/20261212000005_zamanlanmis_gorevler.sql) \
+  -f supabase/migrations/20261212000006_proje_url.sql >/dev/null
 # Kullanıcılar: yönetici, muhasebeci, iki müşteri (yeni kayıt varsayılanı client)
 $DB -d vergitakip -qc "insert into auth.users(id,email) values
   ('11111111-1111-1111-1111-111111111111','admin@vergi.test'),

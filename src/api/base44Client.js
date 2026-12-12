@@ -17,7 +17,7 @@ function gecerliUrl(deger) {
 
 // Proje adresi ve yayınlanabilir anahtar herkese açıktır (yetkiyi RLS belirler).
 // Ortam değişkeni yoksa/yanlışsa varsayılan proje kullanılır.
-const VARSAYILAN_URL = 'https://PROJE_REF.supabase.co';
+const VARSAYILAN_URL = 'https://ttvfqgaxdnooptluhyiu.supabase.co';
 const VARSAYILAN_ANAHTAR = 'PUBLISHABLE_KEY';
 const SUPABASE_URL = gecerliUrl(temizle(import.meta.env.VITE_SUPABASE_URL)) || VARSAYILAN_URL;
 const SUPABASE_ANON_KEY = SUPABASE_URL === VARSAYILAN_URL

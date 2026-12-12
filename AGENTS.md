@@ -15,7 +15,7 @@
 |---|---|
 | الموقع | Vercel، الدومين المقترح `vergi.amwall.net` |
 | الكود | `amwallfinance/vergi-takip` |
-| قاعدة البيانات والدخول والملفات | Supabase، مشروع مستقل داخل مؤسسة AMWAL في فرانكفورت. معرّف المشروع يوضع مكان `PROJE_REF`، والمفتاح العام مكان `PUBLISHABLE_KEY` |
+| قاعدة البيانات والدخول والملفات | Supabase، مشروع مستقل داخل مؤسسة AMWAL في فرانكفورت. معرّف المشروع يوضع مكان `ttvfqgaxdnooptluhyiu`، والمفتاح العام مكان `PUBLISHABLE_KEY` |
 | البريد | Resend بالدومين `amwall.net`، والمرسل `vergi@amwall.net` |
 
 ## الأدوار والصلاحيات (migration 04)
