@@ -78,6 +78,22 @@ PGHOST=/tmp PGPORT=5433 bash testler/calistir.sh
 - **gh:** يُستدعى بالصيغة `env -u GH_TOKEN gh api …`.
 - **قاعدة صارمة:** لا يُطلب لصق أي توكن أو كلمة مرور في المحادثة.
 
+## الحالة
+
+- **12 ديسمبر 2026:** اكتمل النقل الفعلي من Base44 بلا أي فشل: 3 مستخدمين، و4 شركات، و114 إقراراً، و94 التزاماً، و41 مستنداً، و393 سطراً، و157 ملفاً.
+- **الدخول:** يعمل برابط تعيين كلمة المرور على https://vergi-takip.vercel.app.
+- **المستخدمون:** amwallfinance@gmail.com، وdenetim.amwall@gmail.com، وrazan.bagh@gmail.com.
+
+## الأعمال الباقية
+
+- **أسرار GitHub:**
+  - `RESEND_API_KEY` لرمز التحقق ورسائل كلمة المرور والتذكير.
+  - `ANTHROPIC_API_KEY` لقراءة الإقرارات بالذكاء الاصطناعي.
+  - بعد إضافتهما يُشغَّل `supabase-ayarlar.yml`.
+- **Google:** يُضاف `GOOGLE_CLIENT_ID` و`GOOGLE_CLIENT_SECRET`، ثم `VITE_GOOGLE_GIRIS=1` في Vercel.
+- **بعد التأكد:** تُحذف أسرار النقل `BASE44_TOKEN` و`SUPABASE_SERVICE_ROLE_KEY`، ويُحذف التطبيق من Base44 بعد أسابيع من العمل الناجح.
+- **عند الإطلاق:** يُنقل Supabase إلى Pro، وVercel إلى Pro لأن الاستخدام تجاري، ويُربط دومين خاص.
+
 ## مسائل مفتوحة
 
 - الاشتراك التجريبي للحسابات الجديدة: مدته وحدوده لم تُحدَّد بعد.
