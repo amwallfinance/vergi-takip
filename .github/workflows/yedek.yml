@@ -17,9 +17,6 @@ jobs:
       PROJE: ttvfqgaxdnooptluhyiu
     steps:
       - uses: actions/checkout@v4
-      - uses: supabase/setup-cli@v1
-        with:
-          version: latest
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -29,6 +26,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p yedek
+          # setup-cli "latest" sürümünü GitHub API'den çözer ve hız sınırına takılabiliyor; npm paketi doğrudan indirir
+          supabase() { npx -y supabase@2 "$@"; }
           supabase link --project-ref "$PROJE"
           supabase db dump --linked -f yedek/1_roller.sql --role-only
           supabase db dump --linked -f yedek/2_sema.sql
