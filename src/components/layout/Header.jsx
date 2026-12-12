@@ -3,6 +3,7 @@ import { useNavigate, NavLink } from "react-router-dom";
 import { useLang } from "@/lib/LanguageContext";
 import { useAuth } from "@/lib/AuthContext";
 import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
+import InstallAppButton from "@/components/layout/InstallAppButton";
 import { NAV } from "@/components/layout/Sidebar";
 import { Search, Menu, LogOut, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -97,6 +98,8 @@ export default function Header() {
         <span className="h-2 w-2 rounded-full bg-muted-foreground/50" />
         <span>{t("dashboard.signal.pending")}</span>
       </div>
+
+      <InstallAppButton />
 
       <LanguageSwitcher />
 
