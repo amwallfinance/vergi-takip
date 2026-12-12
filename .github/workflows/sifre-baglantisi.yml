@@ -1,5 +1,6 @@
-# Bir kullanıcı için tek kullanımlık şifre belirleme bağlantısı üretir (e-posta gönderimi olmadığında).
-# Bağlantı yalnızca bu çalıştırmanın özet sayfasında (Summary) görünür; 24 saat geçerlidir, bir kez kullanılır.
+# Kullanıcılar için tek kullanımlık şifre belirleme bağlantısı üretir (e-posta gönderimi olmadığında).
+# email boş bırakılırsa veritabanındaki TÜM kullanıcılar için üretilir.
+# Bağlantılar bu çalıştırmanın Summary sayfasında görünür; 24 saat geçerlidir, bir kez kullanılır.
 # Gereken GitHub gizli değeri: SUPABASE_SERVICE_ROLE_KEY
 name: Şifre bağlantısı
 
@@ -7,9 +8,10 @@ on:
   workflow_dispatch:
     inputs:
       email:
-        description: "Kullanıcının e-posta adresi"
+        description: "Kullanıcının e-posta adresi (boş = tüm kullanıcılar)"
         type: string
-        required: true
+        required: false
+        default: ""
 
 jobs:
   baglanti:
@@ -23,19 +25,29 @@ jobs:
       - name: Bağlantı üret
         run: |
           set -euo pipefail
+          H=(-H "apikey: $SUPABASE_SERVICE_ROLE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY")
           EPOSTA=$(echo "$EPOSTA" | tr '[:upper:]' '[:lower:]' | xargs)
-          GOVDE=$(jq -n --arg e "$EPOSTA" --arg r "$APP_URL/login" '{type:"recovery", email:$e, redirect_to:$r}')
-          KOD=$(curl -sS -o y.json -w "%{http_code}" -X POST "$SUPABASE_URL/auth/v1/admin/generate_link" \
-            -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
-            -H "Content-Type: application/json" -d "$GOVDE")
-          if [ "$KOD" != "200" ]; then echo "Hata: HTTP $KOD"; jq -r '.msg // .message // .error_description // .' y.json | head -c 300; exit 1; fi
-          HASH=$(jq -r '.hashed_token // .properties.hashed_token' y.json)
-          rm -f y.json
-          echo "Bağlantı üretildi — Summary sayfasına bakın."
+          if [ -n "$EPOSTA" ]; then
+            LISTE="$EPOSTA"
+          else
+            LISTE=$(curl -fsS "${H[@]}" "$SUPABASE_URL/rest/v1/app_user?select=email,role&disabled=eq.false&order=email" | jq -r '.[].email')
+          fi
           {
-            echo "### Şifre belirleme bağlantısı"
+            echo "### Şifre belirleme bağlantıları"
             echo ""
-            echo "Kullanıcı: \`$EPOSTA\` — 24 saat geçerli, tek kullanımlık."
+            echo "24 saat geçerli, her biri tek kullanımlık."
             echo ""
-            echo "$APP_URL/reset-password?token=$HASH&type=recovery"
           } >> "$GITHUB_STEP_SUMMARY"
+          for E in $LISTE; do
+            GOVDE=$(jq -n --arg e "$E" --arg r "$APP_URL/login" '{type:"recovery", email:$e, redirect_to:$r}')
+            KOD=$(curl -sS -o y.json -w "%{http_code}" -X POST "$SUPABASE_URL/auth/v1/admin/generate_link" "${H[@]}" \
+              -H "Content-Type: application/json" -d "$GOVDE")
+            if [ "$KOD" != "200" ]; then
+              echo "- \`$E\`: HATA (HTTP $KOD)" >> "$GITHUB_STEP_SUMMARY"
+              continue
+            fi
+            HASH=$(jq -r '.hashed_token // .properties.hashed_token' y.json)
+            echo "- \`$E\`: $APP_URL/reset-password?token=$HASH&type=recovery" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          rm -f y.json
+          echo "Bağlantılar üretildi — Summary sayfasına bakın."
