@@ -30,8 +30,8 @@ jobs:
       # setup-cli "latest" sürümünü GitHub API'den çözer ve hız sınırına takılabiliyor; npm paketi doğrudan indirir
       - name: Supabase CLI
         run: |
-          npx -y supabase@2 --version
-          printf '#!/bin/sh\nexec npx -y supabase@2 "$@"\n' | sudo tee /usr/local/bin/supabase >/dev/null
+          npx -y supabase@latest --version
+          printf '#!/bin/sh\nexec npx -y supabase@latest "$@"\n' | sudo tee /usr/local/bin/supabase >/dev/null
           sudo chmod +x /usr/local/bin/supabase
 
       - name: Veritabanı değişiklikleri (migrations)

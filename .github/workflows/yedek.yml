@@ -27,7 +27,7 @@ jobs:
           set -euo pipefail
           mkdir -p yedek
           # setup-cli "latest" sürümünü GitHub API'den çözer ve hız sınırına takılabiliyor; npm paketi doğrudan indirir
-          supabase() { npx -y supabase@2 "$@"; }
+          supabase() { npx -y supabase@latest "$@"; }
           supabase link --project-ref "$PROJE"
           supabase db dump --linked -f yedek/1_roller.sql --role-only
           supabase db dump --linked -f yedek/2_sema.sql
