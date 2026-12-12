@@ -27,9 +27,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: supabase/setup-cli@v1
-        with:
-          version: latest
+      # setup-cli "latest" sürümünü GitHub API'den çözer ve hız sınırına takılabiliyor; npm paketi doğrudan indirir
+      - name: Supabase CLI
+        run: |
+          npx -y supabase@2 --version
+          printf '#!/bin/sh\nexec npx -y supabase@2 "$@"\n' | sudo tee /usr/local/bin/supabase >/dev/null
+          sudo chmod +x /usr/local/bin/supabase
 
       - name: Veritabanı değişiklikleri (migrations)
         if: ${{ env.SUPABASE_DB_PASSWORD != '' }}
