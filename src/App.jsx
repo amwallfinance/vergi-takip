@@ -38,6 +38,7 @@ import Obligations from '@/pages/Obligations';
 import TrialBalance from '@/pages/TrialBalance';
 import Forecast from '@/pages/Forecast';
 import Tasks from '@/pages/Tasks';
+import BulkQuery from '@/pages/BulkQuery';
 import Employees from '@/pages/Employees';
 import SettingsPage from '@/pages/SettingsPage';
 import Plans from '@/pages/Plans';
@@ -110,6 +111,7 @@ const AuthenticatedApp = () => {
           <Route path="/trial-balance" element={<TrialBalance />} />
           <Route path="/forecast" element={<Forecast />} />
           <Route path="/tasks" element={<Tasks />} />
+          <Route path="/bulk-query" element={<BulkQuery />} />
           <Route path="/employees" element={<Employees />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/plans" element={<Plans />} />
