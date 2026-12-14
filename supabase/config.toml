@@ -54,3 +54,6 @@ verify_jwt = false
 
 [functions.manageAppUsers]
 verify_jwt = false
+
+[functions.topluSorguIsle]
+verify_jwt = false

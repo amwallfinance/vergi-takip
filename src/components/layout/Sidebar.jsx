@@ -16,6 +16,7 @@ import {
   Settings as SettingsIcon,
   UserCog,
   CreditCard,
+  ScanSearch,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -26,6 +27,7 @@ export const NAV = [
   { id: "company_docs", to: "/company-documents", icon: FolderOpen, key: "nav.company_docs", roles: ["admin", "accountant", "client"] },
   { id: "declarations", to: "/upload", icon: Inbox, key: "nav.declarations", roles: ["admin", "accountant", "client"] },
   { id: "obligations", to: "/obligations", icon: Wallet, key: "nav.obligations", roles: ["admin", "accountant", "client"] },
+  { id: "bulk_query", to: "/bulk-query", icon: ScanSearch, key: "nav.bulk_query", roles: ["admin", "accountant", "client"] },
   { id: "trial_balance", to: "/trial-balance", icon: Scale, key: "nav.trial_balance", roles: ["admin", "accountant", "client"] },
   { id: "reports", to: "/reports", icon: BarChart3, key: "nav.reports", roles: ["admin", "accountant", "client"] },
   { id: "tasks", to: "/tasks", icon: CheckSquare, key: "nav.tasks", roles: ["admin", "accountant", "client"] },
