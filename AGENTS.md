@@ -101,7 +101,7 @@ PGHOST=/tmp PGPORT=5433 bash testler/calistir.sh
 
 - **12 ديسمبر 2026:** اكتمل النقل الفعلي من Base44 بلا أي فشل: 3 مستخدمين، و4 شركات، و114 إقراراً، و94 التزاماً، و41 مستنداً، و393 سطراً، و157 ملفاً.
 - **الدخول:** يعمل برابط تعيين كلمة المرور على https://vergi-takip.vercel.app.
-- **المستخدمون:** amwallfinance@gmail.com، وdenetim.amwall@gmail.com، وrazan.bagh@gmail.com.
+- **المستخدمون:** amwallfinance@gmail.com، وdenetim.amwall@gmail.com، ومستخدم ثالث.
 
 ## الأعمال الباقية
 
