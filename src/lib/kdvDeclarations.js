@@ -36,7 +36,7 @@ export const DECLARATION_GROUPS = {
   "1015A1.5.1": G("فوائد KDV", "KDV FAİZLER", "KDV interest"),
   "1015A1.6": G("المعاملات الخاضعة للاستقطاع الجزئي", "KISMİ TEVKİFAT UYGULANAN İŞLEMLER (-)", "Partial withholding"),
   "1015A1.7": G("إقفال نهاية الفترة", "KDV DÖNEM SONU KAPANIŞ", "Period closing"),
-  "1015A1.8": G("المعاملات المعفاة من الضريبة (المطرح)", "İSTİSNA KAPSAMINA GİREN İŞLEMLER", "Exempt transactions"),
+  "1015A1.8": G("المعاملات المعفاة جزئياً", "KISMİ İSTİSNA KAPSAMINA GİREN İŞLEMLER", "Partially exempt transactions"),
   // 1015A2 - KDV 2
   "1015A2": G("إقرار KDV 2", "KDV 2 - Beyannamesi", "KDV 2 declaration"),
   "12175": G("ضرائب KDV 2", "KDV 2 VERGİLER", "KDV 2 taxes"),
@@ -136,6 +136,15 @@ export function groupDeclarations(items = []) {
     }
     byKey.get(key).items.push(item);
   });
+  // KDV 1: the exemption table (1015A1.8) is shown right after the fully exempt
+  // section (1015A1.2), whatever order the boxes were stored in.
+  const after = (moved, anchor) => {
+    const from = groups.findIndex((g) => g.key === moved);
+    if (from === -1 || !byKey.has(anchor)) return;
+    const [group] = groups.splice(from, 1);
+    groups.splice(groups.findIndex((g) => g.key === anchor) + 1, 0, group);
+  };
+  after("1015A1.8", "1015A1.2");
   return groups;
 }
 
