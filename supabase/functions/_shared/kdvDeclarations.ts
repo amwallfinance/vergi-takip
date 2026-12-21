@@ -14,13 +14,9 @@ export type DeclField = {
 
 export const KDV1_FIELDS: DeclField[] = [
   // İSTİSNA KAPSAMINA GİREN İŞLEMLER - the exemption table printed at the top of
-  // the declaration. 6107 is the printed total of the exempt bases; 6171-6181 are
-  // the per-exemption bases (matrah, not VAT).
-  {
-    code: '6107',
-    label: 'İstisna Kapsamına Giren İşlemlere Ait Toplam Teslim ve Hizmet Tutarı - matrah',
-    group: '1015A1.8'
-  },
+  // the declaration. 6171-6181 are the per-exemption bases (matrah, not VAT).
+  // The printed total of the table (6107) is the main account of these lines and
+  // is not extracted as a separate box.
   { code: '6171', label: '301 - MAL İHRACATI', group: '1015A1.8' },
   { code: '6172', label: '302 - HİZMET İHRACATI', group: '1015A1.8' },
   { code: '6173', label: 'Teknoloji Geliştirme Bölgelerinde Yapılan İşlemler', group: '1015A1.8' },
